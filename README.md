@@ -1,25 +1,21 @@
 # Energy Load Forecasting with Machine Learning
 
 ## Project Description
-This project addresses a critical challenge in the energy sector: accurately predicting electricity consumption. By leveraging advanced machine learning techniques, the system forecasts energy loads with high precision, supporting grid management, renewable energy integration, and energy waste reduction.
-
-### Key Features:
-- Integration of weather data (via OpenWeather API) and time-based features.
-- Implementation of multiple machine learning models: Linear Regression, ARIMA, LSTM, and XGBoost.
-- Comprehensive model evaluation using metrics such as MAE, RMSE, and MAPE.
-- Deployment as a Streamlit web application for real-time energy load predictions.
+This project tackles the critical challenge of forecasting energy consumption in smart grids, leveraging machine learning techniques. The system integrates weather, temporal, and historical data to accurately predict energy loads, supporting better grid management, renewable energy integration, and minimizing energy waste.
 
 ---
 
 ## Table of Contents
-- [Installation](#installation)
-- [Features](#features)
-- [Technologies Used](#technologies-used)
-- [How It Works](#how-it-works)
-- [Results](#results)
-- [Future Work](#future-work)
-- [Contributing](#contributing)
-- [License](#license)
+
+1. [Installation and Setup](#installation-and-setup)
+2. [Features](#Features)
+2. [Technologies Used](#technologies-used)
+5. [How It Works](#how-it-works)
+6. [Results](#results)
+7. [Sample Usage in Streamlit](#Sample-Usage-in-Streamlit)
+8. [Future Work](#future-work)
+9. [Contributing](#contributing)
+10. [License](#license)
 
 ---
 
@@ -38,11 +34,7 @@ This project addresses a critical challenge in the energy sector: accurately pre
    ```bash
    pip install -r requirements.txt
    ```
-4. Obtain an API key from OpenWeather and add it to the `.env` file:
-   ```env
-   OPENWEATHER_API_KEY=your_api_key
-   ```
-5. Run the Streamlit app:
+4. Run the Streamlit app:
    ```bash
    streamlit run app.py
    ```
@@ -50,37 +42,32 @@ This project addresses a critical challenge in the energy sector: accurately pre
 ---
 
 ## Features
-- **Data Collection:**
-  - Historical energy consumption data.
-  - Weather data using OpenWeather API.
-  - Time-based features such as hour, day, month, and holidays.
+1. **Synthetic Data Generation:**
+   - Simulates realistic German energy consumption patterns with variations due to time, weather, and holidays.
 
-- **Data Preprocessing:**
-  - Handling missing values.
-  - Feature engineering (temporal and weather-related).
-  - Normalization and scaling.
+2. **Data Preprocessing:**
+   - Temporal features like hour, day, and month.
+   - Weather-related features: temperature, humidity, and wind speed.
+   - Normalization and scaling for machine learning.
 
-- **Machine Learning Models:**
-  - Linear Regression: Baseline model.
-  - ARIMA: Traditional time-series model.
-  - LSTM Neural Network: For complex pattern recognition.
-  - XGBoost: Gradient boosting for structured data.
+3. **Machine Learning Models:**
+   - **Linear Regression:** Baseline model for comparison.
+   - **ARIMA:** Traditional time-series model.
+   - **LSTM Neural Network:** Captures sequential dependencies for accurate predictions.
+   - **XGBoost:** Gradient boosting for structured data.
 
-- **Evaluation Metrics:**
-  - Mean Absolute Error (MAE).
-  - Root Mean Squared Error (RMSE).
-  - Mean Absolute Percentage Error (MAPE).
+4. **Performance Evaluation:**
+   - Metrics: Mean Absolute Error (MAE), Root Mean Squared Error (RMSE).
 
-- **Deployment:**
-  - Real-time predictions using Streamlit.
-  - User-friendly interface for parameter input.
+5. **Real-Time Deployment:**
+   - User-friendly interface using Streamlit for real-time energy predictions.
 
 ---
-
 ## Technologies Used
-- **Programming Languages:** Python
-- **Libraries:** TensorFlow, Scikit-learn, Pandas, NumPy, XGBoost, Streamlit
-- **API:** OpenWeather API
+- **Programming Language:** Python
+- **Libraries:** TensorFlow, Scikit-learn, Pandas, NumPy, XGBoost, Matplotlib, Streamlit
+- **Tools:** Joblib for model persistence
+- **Synthetic Data:** Custom Python script for generating German-specific energy consumption patterns
 
 ---
 
@@ -101,8 +88,26 @@ The project demonstrates significant improvements in forecasting accuracy, aidin
 
 ---
 
+### Sample Usage in Streamlit
+After completing the installation, follow these steps to use the Streamlit application:
+
+1. Open the Streamlit app by running:
+   ```bash
+   streamlit run streamlit_app.py
+2. Adjust parameters in the sidebar:
+   Temperature: Enter the temperature in °C.
+   Humidity: Set the percentage humidity.
+   Hour of the Day: Use the slider to select the hour (0-23).
+3. Click the Predict Energy Load button.
+4. The app will display:
+   Predicted Energy Load: The forecasted energy consumption in kWh.
+   A table summarizing the input parameters for reference.
+5. Repeat with different parameters to observe real-time predictions.
+
+
 ## Future Work
 - Extend the system to support multiple regions.
+- Expand support for real-world datasets.
 - Explore advanced architectures like Transformers.
 - Integrate with IoT-based smart grids.
 - Add real-time continuous learning capabilities.
